@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Doodle, { type DoodleName } from "@/components/Doodle";
+import OrgLogos from "@/components/OrgLogos";
 import CheerTab from "@/components/teacher/CheerTab";
 import GuideTab from "@/components/teacher/GuideTab";
 import LessonTab from "@/components/teacher/LessonTab";
@@ -545,6 +546,7 @@ export default function TeacherPage() {
           {tab === "settings" && <SettingsTab data={data} reload={load} onAlerts={() => setTab("map")} />}
           {tab === "guide" && <GuideTab />}
           {tab === "assist" && <AssistTab data={data} ctx={{ tab, no: cheerNo }} names={nameMap} onGo={go} />}
+          <OrgLogos className="mt-16 border-t border-line pt-8" />
         </main>
         {tab !== "assist" && (
           <>
@@ -625,7 +627,7 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
     </label>
   );
   return (
-    <main className="grid min-h-dvh place-items-center px-5 py-8">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 px-5 py-8">
       <form onSubmit={submit} className="card w-full max-w-sm space-y-4 text-center">
         <Doodle name={signup ? "school" : "lock"} size={56} className="mx-auto block" />
         <h1 className="font-display text-2xl">{signup ? "새 학급 만들기" : "선생님 관리 화면"}</h1>
@@ -666,6 +668,7 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
         </p>
         <p className="text-center text-xs text-soft">문제가 생기면 <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a></p>
       </form>
+      <OrgLogos />
     </main>
   );
 }

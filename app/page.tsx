@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import BuddyParade from "@/components/BuddyParade";
+import OrgLogos from "@/components/OrgLogos";
 import { useStudentLang } from "@/components/StudentFrame";
 import { OTHER_KEY, OTHER_STUDENT, api } from "@/lib/api";
 import { errText } from "@/lib/i18n";
@@ -93,6 +94,7 @@ export default function Home() {
         <Link href="/try" className="underline underline-offset-4">처음이세요? 체험해 보기</Link>
       </div>
       <Link href="/privacy" className="text-xs text-soft underline underline-offset-4">개인정보 처리 안내</Link>
+      <OrgLogos className="mt-4" />
     </main>
   );
 }

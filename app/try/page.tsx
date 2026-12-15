@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import BuddyFace from "@/components/BuddyFace";
 import Doodle from "@/components/Doodle";
+import OrgLogos from "@/components/OrgLogos";
 import BuddyLazy from "@/components/BuddyLazy";
 import { api } from "@/lib/api";
 import { DEFAULT_LOOK } from "@/lib/shared";
@@ -104,6 +105,7 @@ export default function TryPage() {
       <p className="text-center text-sm text-soft">
         실제 학급이 있는 선생님은 <a href="/teacher" className="underline">실제 학급 로그인</a>에서 이름과 비밀번호로 들어가요(처음이면 「새 학급 만들기」). 그쪽으로 가면 체험은 끝나요.
       </p>
+      <OrgLogos className="mt-6" />
     </main>
   );
 }
